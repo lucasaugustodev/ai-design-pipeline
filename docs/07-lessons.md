@@ -123,7 +123,23 @@ approval_mode = "approve"
 
 Mode `"approve"` força human approval pra cada chamada da tool. Em modo automatizado, trava. Mude pra `"never"` se confia.
 
-## 15. Pra encerrar codex stuck, mate o processo Node
+## 15.5. Texto branco "soft" some sobre card dark — use gold gradient
+
+Tentativa: `color: #ffffff` + `text-shadow: 0 2px 6px black` em card dark com bg-photo bokeh atrás. **Ainda soma**. Olho não capta hierarquia, número se mistura com label, vira ruído.
+
+**Fix**: trocar `color: #fff` por `linear-gradient(180deg, #fff3a8, #f0c850, #d4af37)` com `-webkit-background-clip: text` + `text-fill-color: transparent` + `filter: drop-shadow(0 0 6px gold)`.
+
+Princípio: **em UI premium gold luxury, todo valor importante é gold gradient, não branco**. Branco é pra label/secundário. Inverte o instinto web-dev padrão.
+
+## 15.6. Bolas CSS flutuantes ficam no caminho quando troca pra fotos reais
+
+Carrossel banner antes era CSS-only com `.slide-graphics > .ball` decorativas. Quando você sobe fotos hero reais (cofre, cage de bingo), as bolas CSS ficam **flutuando por cima da foto** sem sentido visual.
+
+**Fix**: `.slide-graphics { display: none }`. Limpa.
+
+Lição mais geral: ao trocar UMA camada visual (vetorial → foto), audite as decorações legacy que assumiam o estilo antigo. Sempre tem leftover.
+
+## 16. Pra encerrar codex stuck, mate o processo Node
 
 ```powershell
 Get-Process codex,node | Where-Object { $_.StartTime -gt (Get-Date).AddMinutes(-30) } | Stop-Process -Force
